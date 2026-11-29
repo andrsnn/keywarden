@@ -73,6 +73,8 @@ expect("the prompt says when the session holds an approval", "already approved k
 expect("the prompt says when it holds none", "holds no key approval" in intent._prompt("hi", reqs))
 expect("the prompt says a stop about other work is UNCLEAR", "stop the build, wrong branch" in idle
        and "explicitly withdraws permission" in idle)
-expect("the prompt carries the key names", "EXAMPLE_KEY" in intent._prompt("hi", reqs))
+expect("the prompt says a complaint about the work is never a NO", "complaint about the work is never a NO" in idle
+       and "why do we even need the friends list" in idle)
+expect("the prompt carries the key names","EXAMPLE_KEY" in intent._prompt("hi", reqs))
 print(f"{ok}/{ok + fail} intent cases right")
 sys.exit(1 if fail else 0)
